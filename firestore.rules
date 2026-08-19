@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isManager() {
+      return signedIn() && userDoc().data.role == 'manager';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isManager());
+      allow create: if signedIn() && request.auth.uid == userId;
+      allow update: if signedIn() && (request.auth.uid == userId || isManager());
+      allow delete: if isManager();
+    }
+
+    match /books/{bookId} {
+      allow read: if signedIn();
+      allow write: if isManager();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if signedIn();
+      allow write: if isManager();
+    }
+
+    match /favorites/{favoriteId} {
+      allow read, update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if signedIn() && (resource.data.userId == request.auth.uid || isManager());
+    }
+
+    match /reservations/{reservationId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if signedIn() && (resource.data.userId == request.auth.uid || isManager());
+    }
+
+    match /borrow_records/{recordId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update, delete: if isManager();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.userId == 'all_students' ||
+        (resource.data.userId == 'managers' && isManager())
+      );
+      allow create: if signedIn();
+      allow update, delete: if signedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isManager()
+      );
+    }
+
+    match /activities/{activityId} {
+      allow read: if isManager();
+      allow create: if signedIn();
+      allow update, delete: if isManager();
+    }
+  }
+}
