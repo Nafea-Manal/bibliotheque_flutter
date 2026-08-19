@@ -3,7 +3,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.41-blue)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.11-blue)](https://dart.dev)
 [![License](https://img.shields.io/badge/Licence-MIT-green.svg)](LICENSE)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/Nafea-Manal/bibliotheque_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/Nafea-Manal/bibliotheque_flutter/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-35%20passed-green.svg)](test)
 
 Application mobile cross-platform (Web) développée avec **Flutter** et **Dart**, permettant la gestion complète d'une bibliothèque universitaire. Elle offre deux interfaces distinctes : une pour les **étudiants** (consultation, emprunt, réservation) et une pour les **gérants** (administration, statistiques, suivi).
@@ -80,7 +80,7 @@ Application mobile cross-platform (Web) développée avec **Flutter** et **Dart*
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/<votre-utilisateur>/bibliotheque_flutter.git
+git clone https://github.com/Nafea-Manal/bibliotheque_flutter.git
 cd bibliotheque_flutter
 
 # 2. Récupérer les dépendances
